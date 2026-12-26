@@ -15,7 +15,9 @@
 	if dir != none {
 		let angle = if type(dir) == int or type(dir) == float {
 			calc.atan(dir * calc.pi / 180)
-		} else { calc.atan2(..dir) }
+		} else {
+			calc.atan2(..dir)
+		}
 		args.content.anchor = 180deg + angle
 	}
 
@@ -111,6 +113,39 @@
 			args.at("content"),
 			angle: args.at("angle", default: angle * 1rad),
 			anchor: args.at("anchor", default: anchor),
+		)
+	}
+}
+
+#let foot(p, l) = {
+	let (a, b) = (l.first(), l.last())
+	let theta = arg(sub(b, a))
+	add(a, mul(re(div(sub(p, a), expi(theta))), expi(theta)))
+}
+
+#let vec(
+	O,
+	P,
+	label: none,
+	anchor: auto,
+	flip-label: false,
+	rotate-label: false,
+	position: 50%,
+	..args,
+) = {
+	line(O, P, mark: (end: "curved-stealth"), name: "_vec-line", ..args)
+	if label != none {
+		let theta = arg(sub(P, O))
+		let anchor = -(calc.pi / 2 - theta) * 1rad
+		if flip-label {
+			anchor = calc.pi * 1rad + anchor
+		}
+		let angle = if rotate-label { theta * 1rad } else { 0rad }
+		content(
+			("_vec-line.start", position, "_vec-line.end"),
+			anchor: anchor,
+			angle: angle,
+			label,
 		)
 	}
 }

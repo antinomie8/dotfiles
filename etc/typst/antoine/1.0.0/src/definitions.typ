@@ -4,20 +4,17 @@
 	"pofm": (
 		first-page-header: true,
 		rules: body => {
-			show heading: it => {
-				it.body
+			show title: it => {
+				v(0.9em)
+				align(center, smallcaps(text(
+					font: "New Computer Modern 08",
+					weight: "bold",
+					size: 22pt,
+					it,
+				)))
+				v(0.4em)
 			}
 			body
-		},
-		title-display: it => {
-			v(0.9em)
-			align(center, smallcaps(text(
-				font: "New Computer Modern 08",
-				weight: "bold",
-				size: 22pt,
-				it,
-			)))
-			v(0.4em)
 		},
 		text-size: 12pt,
 		env-header-args: arguments(
@@ -44,6 +41,7 @@
 	heading: (
 		number: luma(50%),
 		text: rgb("#476B98"),
+		title: black,
 	),
 	label: rgb("#7f0000"),
 	hyperlink: blue,
@@ -65,8 +63,8 @@
 			fill: rgb("#fcf8f8"),
 		),
 		definition: (
-			accent: rgb("#008a55"),
-			stroke: rgb("#008a55"),
+			accent: rgb("#8839cc"),
+			stroke: rgb("#8839cc"),
 		),
 		problem: (
 			body-color: rgb("#f2ecf5"),
@@ -76,7 +74,7 @@
 		lemma: (accent-color: rgb("#008a55")),
 		exercise: (accent-color: rgb("#00007f")),
 		algorithm: (accent-color: rgb("#00bfa5")),
-		vocab: (fill: rgb("#008a55")),
+		vocab: (fill: rgb("#8839cc")),
 		plain: (accent-color: rgb("#0a0aaa")),
 	),
 )
@@ -88,6 +86,7 @@
 		"corollary": "Corollaire",
 		"lemma": "Lemme",
 		"proof": "Preuve",
+		"alternative-proof": "Preuve alternative",
 		"proposition": "Proposition",
 		"definition": "Définition",
 		"notation": "Notation",
@@ -95,6 +94,7 @@
 		"example": "Exemple",
 		"remark": "Remarque",
 		"solution": "Solution",
+		"alternative-solution": "Solution alternative",
 		"conjecture": "Conjecture",
 		"problem": "Problème",
 		"algorithm": "Algorithme",
@@ -107,6 +107,7 @@
 		"corollary": "Corollary",
 		"lemma": "Lemma",
 		"proof": "Proof",
+		"alternative-proof": "Alternative proof",
 		"proposition": "Proposition",
 		"definition": "Definition",
 		"notation": "Notation",
@@ -114,6 +115,7 @@
 		"example": "Example",
 		"remark": "Remark",
 		"solution": "Solution",
+		"alternative-solution": "Alternative solution",
 		"conjecture": "Conjecture",
 		"problem": "Problem",
 		"algorithm": "Algorithm",
@@ -126,14 +128,18 @@
 #let get_env_name(env, override: none, split-first-letter: false) = {
 	if type(env) != str { return env }
 	if split-first-letter {
-		let env_name = if override != none { override } else {
+		let env_name = if override != none {
+			override
+		} else {
 			env_names
 				.at(text.lang, default: env_names.at("en"))
 				.at(env, default: upper(env.at(0)) + env.slice(1)) // capitalize first letter
 		}
 		return (env_name.first(), env_name.slice(1))
 	}
-	return if override != none { override } else {
+	return if override != none {
+		override
+	} else {
 		context env_names
 			.at(text.lang, default: env_names.at("en"))
 			.at(env, default: upper(env.at(0)) + env.slice(1)) // capitalize first letter

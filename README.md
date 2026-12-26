@@ -1,4 +1,4 @@
-```
+```sh
 git clone https://github.com/antinomie8/dotfiles ~/.config/dotfiles && ~/.config/dotfiles/install.sh
 ```
 
@@ -18,7 +18,7 @@ git clone https://github.com/antinomie8/dotfiles ~/.config/dotfiles && ~/.config
 
 - change `configs/hypr/hypridle.conf` keyboard device and its path in
   `configs/kmonad.kbd` if necessary
-- change `configs/hypr/hyprland/general.conf` monitor width and terminal cell size if necessary
+- change `configs/hypr/hyprland/general.lua` monitor width and terminal cell size if necessary
 
 - `sudo visudo` and add line `Defaults passprompt=" Password for %u: "`
 - [get a plymouth theme](https://github.com/adi1090x/plymouth-themes)

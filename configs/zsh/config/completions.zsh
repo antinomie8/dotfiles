@@ -18,6 +18,7 @@ zstyle ':completion:*:ls:*'               list-dirs-first true
 
 # commands
 zstyle ':completion:*:*:just:*:arguments' ignored-patterns '-*'
+zstyle ':completion:*:*:nvim:*'           ignored-patterns '*.pdf'
 
 # preview
 zstyle ':fzf-tab:*:*'                     fzf-flags   '--style=default' '--no-scrollbar' '--info=right'

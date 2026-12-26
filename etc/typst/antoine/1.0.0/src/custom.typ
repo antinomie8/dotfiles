@@ -57,8 +57,8 @@
 #let bf(x) = $bold(upright(#x))$
 #let u = underline
 #let scr(it) = math.class("normal", box({
-  show math.equation: set text(stylistic-set: 1)
-  $cal(it)$
+	show math.equation: set text(stylistic-set: 1)
+	$cal(it)$
 }))
 
 #let boxed(x, ..args) = box(stroke: .05em, outset: (x: 2pt, y: 3pt), x, ..args)
@@ -71,39 +71,7 @@
 	))
 }
 
-#let toc = {
-	show outline.entry: it => {
-		link(
-			it.element.location(),
-			{
-				let weight = "regular"
-				if it.level == 1 {
-					v(1.2em, weak: true)
-					weight = "bold"
-				}
-				it.indented(
-					text(
-						font: fonts.sans,
-						fill: colors.toc.entries,
-						weight: "semibold",
-						it.prefix(),
-					),
-					text(weight: weight, fill: colors.toc.entries, it.inner()),
-				)
-			},
-		)
-	}
-	outline(
-		title: text(
-			weight: "semibold",
-			fill: colors.toc.title,
-			size: 14pt,
-			font: fonts.sans,
-			get_env_name("toc"),
-		),
-		indent: 2em,
-	)
-}
+#let toc = outline.with(title: get_env_name("toc"))
 
 #let oly(name, page: none, ..args) = {
 	let text = args.pos().at(0, default: name)
@@ -121,18 +89,3 @@
 		#move(dx: 50%, line(start: (0%, 100%), end: (100%, 0%), stroke: stroke))
 	]
 }
-
-#let side-icon(name: none, path: none, height: 2em, ..args) = {
-	import "@preview/marge:0.1.0": sidenote
-	let path = if path != none { path } else { "/icons/" + name + ".svg" }
-	sidenote(
-		box(height: height, image(path)),
-		side: right,
-		padding: (left: 1em, right: 1em),
-		..args,
-	)
-}
-#let parachuted    = side-icon(name: "parachute", height: 2.2em, dy: -.5em)
-#let overkill      = side-icon(name: "tank", height: 1.8em, dy: -.4em)
-#let contradiction = side-icon(name: "contradiction", dy: -.3em)
-#let todo          = side-icon(name: "writing", dy: -.4em)

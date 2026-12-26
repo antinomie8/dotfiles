@@ -43,7 +43,7 @@ configs=("asy" "bat" "btop" "clang-format" "clangd" "eza" "fastfetch" "git" "hyp
 	"neomutt" "ncdu" "npm" "nvim" "oly" "quickshell" "ruff" "rustfmt" "safeeyes" "stylua"
 	"tex-fmt" "thundery" "tmux" "udiskie" "uwsm" "wget" "xdg-desktop-portal"
 	"xdg-desktop-portal-termfilechooser" "yazi" "zathura" "zsh" "fzf.conf" "kmonad.kbd"
-	"mimeapps.list" "ripgrep.conf" "shellcheckrc" "user-dirs.dirs" "XCompose")
+	"mimeapps.list" "ocamlformat" "ripgrep.conf" "shellcheckrc" "user-dirs.dirs" "XCompose")
 # mozilla msmtp notmuch goimapnotify himalaya mirador aerc
 scripts=("assemble" "bedtime" "compile_sfml" "free" "fzf_preview" "git_dotfiles"
 	"mailto" "memory-usage" "rgb" "termsize" "zoxide-rename")

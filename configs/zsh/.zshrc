@@ -84,6 +84,9 @@ autoload -Uz $ZDOTDIR/functions/*(:t)
 eval "$(zsh-patina activate)"
 eval "$(zoxide init zsh --cmd cd)"
 eval "$(fzf --zsh)"
+if (( $+commands[opam] )); then
+	eval "$(opam env --shell=zsh)"
+fi
 source $ZDOTDIR/plugins/p10k.zsh
 source $ZDOTDIR/plugins/atuin.zsh
 source $ZDOTDIR/plugins/rationalize-dot.zsh
@@ -95,7 +98,6 @@ opts=(
 	"globdots"           # show dotfiles on tab completion
 	"autocd"             # cd in a directory by typing its name
 	"auto_pushd"         # automatically push the last directory on the directory stack
-	"cdable_vars"        # cd to a directory by typing its path relative to $HOME
 	"pushd_silent"       # do not print the directory stack after pushd or popd
 	"correct"            # correction for invalid command names
 	"rcquotes"           # escape single quotes with '' instead of '\'' in singly quoted strings

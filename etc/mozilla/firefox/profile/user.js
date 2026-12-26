@@ -10,6 +10,7 @@ user_pref("browser.sessionstore.max_windows_undo", 20);                         
 user_pref("browser.low_commit_space_threshold_percent", 35);                                // trigger tab unloading when less than this much memory is left
 user_pref("browser.tabs.unloadOnLowMemory", true);                                          // unload tabs when low on memory
 user_pref("browser.screenshots.dir", "~/Médias/Images/Captures d'écran");                   // where screenshots are saved
+user_pref("browser.startup.homepage", "~/.config/mozilla/firefox/browser-homepage.html");
 
 user_pref("pdfjs.sidebarViewOnLoad", 0);
 user_pref("pdfjs.forcePageColors", true);

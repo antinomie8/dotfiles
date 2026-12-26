@@ -34,6 +34,8 @@ export TEXMFVAR="$XDG_CACHE_HOME/texlive/texmf-var"
 export TEXMFHOME="$XDG_DATA_HOME/texmf"
 export OPAMROOT="$XDG_DATA_HOME/opam"
 export XCOMPOSEFILE="$XDG_CONFIG_HOME"/XCompose
+export _ZO_FZF_OPTS="--preview='eza -G --icons --color=always --no-quotes --group-directories-first -- {2..}'"
+export YAZI_ZOXIDE_OPTS="$_ZO_FZF_OPTS"
 
 # Path
 path=(

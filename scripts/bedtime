@@ -11,7 +11,7 @@ function guard() {
 	# 10# forces base 10 parsing to avoid parsing as octal in some cases
 	if [[ 10#$CURRENT_TIME -ge 10#$START_TIME ]] || [[ 10#$CURRENT_TIME -lt 10#$END_TIME ]]; then
 		if [[ "$1" > 0 ]]; then
-			notify-send -u critical -i bed "Bedtime" "Going to sleep in $1 seconds"
+			notify-send -u critical -i bed --transient "Bedtime" "Going to sleep in $1 seconds"
 			sleep $1
 		fi
 		systemctl sleep

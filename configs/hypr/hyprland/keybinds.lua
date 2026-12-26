@@ -277,7 +277,7 @@ hl.bind("SUPER + ALT + mouse_up", hl.dsp.window.move({ workspace = "r+1" }))
 
 -- Special workspace
 hl.bind("SUPER + ALT + S", function()
-	local is_special = hl.get_active_window().workspace.config_name == "special:special"
+	local is_special = hl.get_active_window().workspace.name == "special:special"
 	local ws = is_special and hl.get_active_workspace() or "special:special"
 	hl.dispatch(hl.dsp.window.move({ workspace = ws, follow = false }))
 end, { desc = "Window: Send to scratchpad" })

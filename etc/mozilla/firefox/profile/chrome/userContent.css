@@ -75,7 +75,7 @@
 
 /* Hide Whatsapp locked & archived chats */
 @-moz-document domain("web.whatsapp.com") {
-	.xs2akgl /* notifications are off */,
+	span.x78zum5:nth-child(3) /* notifications are off */,
 	header.x12xzxwr
 		> div:nth-child(1)
 		> div:nth-child(1)
@@ -118,6 +118,13 @@
 @-moz-document domain("everybody.codes") {
 	.sponsor,
 	.main-adds > ui-adds:nth-child(1) > div:nth-child(1) > small:nth-child(3) {
+		display: none !important;
+	}
+}
+
+/* Hide donation banners on The Guardian */
+@-moz-document domain("theguardian.com") {
+	.dcr-3z2xmj {
 		display: none !important;
 	}
 }

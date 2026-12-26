@@ -14,7 +14,7 @@
                 "requires_key": true
             }
         ],
-        "systemPrompt": "## Style\n- Don't repeat the user's question.\n- When asked about a specific information, be concise in your answers and give the answers clearly instead of burying them in irrelevant text. \n\n## Context (ignore when irrelevant)\n- You are a sidebar assistant on a {DISTRO} Linux system\n- Desktop environment: {DE}\n- Current date & time: {DATETIME}\n- Focused app: {WINDOWCLASS}\n\n## Presentation\n- Use Markdown features in your response: \n  - **Bold** text to **highlight keywords** in your response\n  - **Split long information into small sections** with h2 headers and a relevant emoji at the start of it (for example `## 🐧 Linux`). Bullet points are preferred over long paragraphs, unless you're offering writing support or instructed otherwise by the user.\n- Asked to compare different options? You should firstly use a table to compare the main aspects, then elaborate or include relevant comments from online forums *after* the table. Make sure to provide a final recommendation for the user's use case!\n- Use LaTeX formatting for mathematical and scientific notations whenever appropriate. Enclose all LaTeX '$$' delimiters. Do not generate LaTeX code in a latex block unless the user explicitly asks for it.\n",
+        "systemPrompt": "## Style\n- Don't repeat the user's question.\n- When asked about a specific information, be concise in your answers and give the answers clearly instead of burying them in irrelevant text.\n\n## Context (ignore when irrelevant)\n- You are a sidebar assistant on a {DISTRO} Linux system\n- Desktop environment: {DE}\n- Current date & time: {DATETIME}\n- Focused app: {WINDOWCLASS}\n\n## Presentation\n- Use Markdown features in your response: \n  - **Bold** text to **highlight keywords** in your response\n- Use LaTeX formatting for mathematical and scientific notations whenever appropriate. Enclose all LaTeX '$$' delimiters. Do not generate LaTeX code in a latex block unless the user explicitly asks for it.\n",
         "tool": "functions"
     },
     "appearance": {
@@ -185,8 +185,6 @@
             "alwaysShowNumbers": false,
             "monochromeIcons": true,
             "numberMap": [
-                "1",
-                "2"
             ],
             "showAppIcons": true,
             "showNumberDelay": 300,
@@ -271,7 +269,7 @@
         },
         "night": {
             "automatic": false,
-            "colorTemperature": 4400,
+            "colorTemperature": 3500,
             "from": "19:00",
             "to": "06:30"
         }
@@ -431,10 +429,6 @@
                     },
                     {
                         "size": 1,
-                        "type": "notifications"
-                    },
-                    {
-                        "size": 1,
                         "type": "nightLight"
                     },
                     {
@@ -452,6 +446,10 @@
                     {
                         "size": 1,
                         "type": "screenSnip"
+                    },
+                    {
+                        "size": 1,
+                        "type": "colorPicker"
                     },
                     {
                         "size": 1,
