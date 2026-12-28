@@ -147,6 +147,19 @@ return {
 							languages = { "markdown", "markdown_inline" },
 						},
 					},
+					["_"] = {
+						{
+							"_",
+							languages = { "typst" },
+							when = function(ctx)
+								return require("utils.treesitter").has_ancestor(
+									get_node(ctx),
+									{ "content", "source_file" },
+									{ "code", "math", "string", "comment", "label", "formula" }
+								)
+							end,
+						},
+					},
 					["$"] = {
 						{
 							"$",

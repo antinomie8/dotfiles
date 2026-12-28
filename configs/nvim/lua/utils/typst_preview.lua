@@ -77,7 +77,7 @@ local function setup_follow_cursor(bufnr, client)
 
 	vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
 		group = group,
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function()
 			if debounce_timer then
 				debounce_timer:stop()
@@ -95,7 +95,7 @@ local function setup_follow_cursor(bufnr, client)
 	-- Clean up resources when buffer is unloaded
 	vim.api.nvim_create_autocmd("BufDelete", {
 		group = group,
-		buffer = bufnr,
+		buf = bufnr,
 		callback = function()
 			if debounce_timer then
 				debounce_timer:stop()

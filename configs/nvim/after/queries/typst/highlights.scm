@@ -20,4 +20,4 @@
 		"lim" "liminf" "limsup" "ln" "log" "max" "min" "mod" "Pr"
 		"sec" "sech" "sin" "sinc" "sinh" "sup" "tan" "tanh" "tg" "tr"
 
-		"pgcd" "ppcm"))
+		"pgcd" "ppcm" "span"))

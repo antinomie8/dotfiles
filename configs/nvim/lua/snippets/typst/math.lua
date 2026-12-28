@@ -296,6 +296,16 @@ local snippets = {
 	s({ trig = "(%u)%*", dscr = "asterisk", regTrig = true, snippetType = "autosnippet", condition = typst.in_math },
 		{ f(function(_, snip) return snip.captures[1] end), t("^*") }
 	),
+	s({
+			trig = ")nn",
+			wordTrig = false,
+			snippetType = "autosnippet",
+		},
+		c(1, {
+			{ t(")_(n in NN)") },
+			{ i(")_(n in NN^*)") },
+		})
+	),
 	s(
 		{
 			trig = "â",
@@ -303,6 +313,7 @@ local snippets = {
 			wordTrig = false,
 			snippetType = "autosnippet",
 			condition = typst.in_math,
+			hidden = true,
 		},
 		t("^a")
 	),
@@ -313,6 +324,7 @@ local snippets = {
 			wordTrig = false,
 			snippetType = "autosnippet",
 			condition = typst.in_math,
+			hidden = true,
 		},
 		{
 			t("^("),
@@ -320,20 +332,37 @@ local snippets = {
 			t(")"),
 		}
 	),
+	s({
+			trig = "⁻",
+			wordTrig = false,
+			snippetType = "autosnippet",
+			hidden = true,
+		},
+		{ t("^(-"), i(1), t(")") }
+	),
+	s({
+			trig = "⁺",
+			wordTrig = false,
+			snippetType = "autosnippet",
+			hidden = true,
+		},
+		{ t("^+") }
+	),
 }
 
 local sets = {
 	["NN*"] = "NN^*",
 	["ZZ*"] = "ZZ^*",
-	["ZZ-"] = "ZZ^-",
+	["ZZ-"] = "ZZ_-",
 	["QQ*"] = "QQ^*",
-	["QQ+"] = "QQ^+",
-	["QQ-"] = "QQ^-",
+	["QQ+"] = "QQ_+",
+	["QQ-"] = "QQ_-",
 	["Q+*"] = "QQ_+^*",
 	["RR*"] = "RR^*",
-	["RR+"] = "RR^+",
-	["RR-"] = "RR^-",
+	["RR+"] = "RR_+",
+	["RR-"] = "RR_-",
 	["R+*"] = "RR_+^*",
+	["R-*"] = "RR_-^*",
 	["CC*"] = "CC^*",
 }
 
@@ -361,14 +390,5 @@ for i, exp in ipairs({ "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹
 		)
 	)
 end
-table.insert(snippets,
-	s({
-			trig = "⁻",
-			wordTrig = false,
-			snippetType = "autosnippet",
-		},
-		{ t("^(-"), i(1), t(")") }
-	)
-)
 
 return snippets

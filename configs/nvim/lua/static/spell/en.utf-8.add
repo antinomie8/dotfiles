@@ -21,7 +21,6 @@ tty
 titlebar
 Vcxsrv
 neovim
-improve
 LSP
 frecency
 stdout
@@ -44,7 +43,6 @@ autocommand
 keymaps
 codebase
 LuaRocks
-Integrations
 cd
 repo
 configs
@@ -180,13 +178,11 @@ cross-platform
 Fano
 Dobble
 plymouth
-Systemd
 AM-GM
 geo
 circumcenter
 abelian
 GeoGebra
-Héloïse
 textobjects
 tree-sitter
 macOS
@@ -205,7 +201,6 @@ Esmonde
 Springer-Verlag
 holomorphic
 Abel-Ruffini
-th
 non-intersecting
 supremum
 TODO
@@ -224,7 +219,6 @@ wlog
 superintelligence
 typstyle
 infimum
-ies
 subsequences
 clopen
 path-connected
@@ -271,3 +265,21 @@ antiderivative
 bijectivity
 MVT
 diffeomorphism
+isometries
+eigenbasis
+odd-dimensional
+even-dimensional
+bijects
+surjection
+monic
+noninjective
+representants
+representant
+lower-triangular
+Gershgorin
+eigenbases
+triangularizable
+same-dimensional
+closedness
+middle-thirds
+Moore-Kline

@@ -68,6 +68,8 @@ end
 return {
 	s({ trig = "!F", dscr = "figure", cond = line_begin, snippetType = "autosnippet" },
 		{ t({ "#figure(", "\t" }), d(1, get_visual), t({ "", ")" }) }),
+	s({ trig = "!gr", dscr = "split text into columns", cond = line_begin, snippetType = "autosnippet" },
+		{ t({ "#grid(", "\tcolumns: (2fr, 1fr),", "\t" }), d(1, get_visual), t({ "", ")" }) }),
 	s({ trig = "!C", dscr = "canvas", snippetType = "autosnippet" },
 		fmt([[
 			#figure(

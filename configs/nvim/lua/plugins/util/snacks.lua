@@ -97,8 +97,8 @@ return {
 					terminal:close()
 					vim.cmd.checktime()
 
-					vim.api.nvim_exec_autocmds("WinEnter", { buffer = 0 })
-					vim.api.nvim_exec_autocmds("BufEnter", { buffer = 0 })
+					vim.api.nvim_exec_autocmds("WinEnter", { buf = 0 })
+					vim.api.nvim_exec_autocmds("BufEnter", { buf = 0 })
 				end,
 			},
 		},

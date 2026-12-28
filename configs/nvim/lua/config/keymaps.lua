@@ -41,7 +41,7 @@ keymap.set("n", "[e", diagnostic_jump(-1, "ERROR"), { desc = "Previous Error" })
 keymap.set("n", "]w", diagnostic_jump(1, "WARN"), { desc = "Next Warning" })
 keymap.set("n", "[w", diagnostic_jump(-1, "WARN"), { desc = "Previous Warning" })
 
--- better up and down motions
+-- visual line up and down motions
 keymap.set({ "n", "x" }, "j", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
 keymap.set({ "n", "x" }, "<Down>", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr = true, silent = true })
 keymap.set({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
@@ -64,14 +64,17 @@ keymap.set("i", "<M-a>", "<C-o>$", { desc = "Go to end" })
 keymap.set("i", "<M-f>", "<C-o>E", { desc = "Forward word" })
 keymap.set("i", "<M-b>", "<C-o>B", { desc = "Backward word" })
 
--- search
-keymap.set("n", "n", "nzz")
-keymap.set("n", "N", "Nzz")
-keymap.set("n", "<leader>nh", "<Cmd>nohl<CR>", { desc = "Clear search highlights" })
-
 -- misc
 keymap.set("n", "<leader>fn", "<Cmd>enew<CR>", { desc = "New File" })
 keymap.set("n", "<leader>L", "<Cmd>Lazy<CR>", { desc = "Open Lazy.nvim ui" })
 keymap.set("n", "<leader>cpf", function()
 	vim.fn.setreg("+", vim.api.nvim_buf_get_name(0))
 end, { desc = "Copy filepath to the system clipboard" })
+
+keymap.set("n", "<leader>nh", vim.cmd.nohlsearch, { desc = "Clear search highlights" })
+keymap.set("n", "<Esc>", function()
+	vim.cmd.nohlsearch()
+
+	local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+	vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear and redraw", noremap = true })

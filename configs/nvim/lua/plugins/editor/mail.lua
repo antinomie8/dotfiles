@@ -1,10 +1,12 @@
 return {
-	"antinomie8/notmuch.nvim",
+	"yousefakbar/notmuch.nvim",
 	cmd = { "Notmuch", "NmSearch", "Inbox", "ComposeMail" },
 	opts = {
-		maildir_sync_cmd = "mbsync -a",
+		thread_auto_expand = function(msgs)
+			return #msgs == 1 and "first" or "none"
+		end,
 		sync = {
-			sync_mode = "background", -- "buffer" or "background"
+			sync_mode = "buffer", -- "buffer", "background" or "terminal"
 		},
 		keymaps = {
 			sendmail = "<C-g><C-g>",

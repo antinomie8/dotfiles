@@ -33,7 +33,7 @@ end
 function helpers.in_node(node_type, exclude)
 	return make_cond(function()
 		local pos = vim.api.nvim_win_get_cursor(0)
-		local row, col = pos[1] - 1, pos[2] - 0
+		local row, col = pos[1] - 1, pos[2] - 1
 		local node = vim.treesitter.get_node({ pos = { row, col } })
 		return require("utils.treesitter").has_ancestor(node, node_type, exclude or {})
 	end)

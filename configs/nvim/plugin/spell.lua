@@ -81,7 +81,8 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 	end,
 })
-vim.api.nvim_create_autocmd("BufModifiedSet", {
+vim.api.nvim_create_autocmd("OptionSet", {
+	pattern = "modified",
 	callback = function()
 		if not vim.opt_local.modifiable:get() then
 			vim.opt_local.spell = false

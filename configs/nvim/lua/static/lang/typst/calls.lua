@@ -13,6 +13,7 @@ return {
 	["open"]      = { left = "]",     right = "[" },
 	["leftopen"]  = { left = "]",     right = "]" },
 	["rightopen"] = { left = "[",     right = "[" },
+	["inpd"]      = { left = "⟨",     right = "⟩" },
 
 	-- Mathematical Calligraphic (aka cal)
 	cal = {

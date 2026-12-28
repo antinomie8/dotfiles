@@ -33,6 +33,7 @@ return {
 					"cssls",
 					"jsonls",
 					"lua_ls",
+					"ocamllsp",
 					"rust_analyzer",
 					"tinymist",
 					"ts_query_ls",
@@ -69,7 +70,7 @@ return {
 					if d.user_data and d.user_data.lsp and d.user_data.lsp.relatedInformation then
 						for _, info in ipairs(d.user_data.lsp.relatedInformation) do
 							local uri = info.location.uri or ""
-							local filename = vim.uri_to_fname(uri)
+							local filename = vim.uri.to_fname(uri)
 							local row = info.location.range.start.line + 1
 							local col = info.location.range.start.character + 1
 
@@ -91,7 +92,7 @@ return {
 					if client and client:supports_method("textDocument/foldingRange") then
 						local win = vim.api.nvim_get_current_win()
 						vim.wo[win][0].foldmethod = "expr"
-						vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
+						vim.wo[win][0].foldexpr = vim.lsp.foldexpr
 					end
 				end,
 			})

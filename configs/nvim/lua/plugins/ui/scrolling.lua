@@ -11,7 +11,7 @@ return {
 		stop_eof = true,
 		respect_scrolloff = false,
 		cursor_scrolls_alone = true,
-		duration_multiplier = 1.0,
+		duration_multiplier = .5,
 		easing = "sine",
 		pre_hook = nil,
 		post_hook = nil,

@@ -150,6 +150,9 @@ return {
 				providers = {
 					lsp = {
 						score_offset = 35,
+						async = function(ctx)
+							return vim.bo[ctx.bufnr].filetype == "typst"
+						end,
 					},
 					buffer = {
 						opts = {
@@ -158,7 +161,7 @@ return {
 					},
 					path = {
 						opts = {
-							-- relative path relative to cwd instead of current buffer's parent directory
+							-- relative paths relative to cwd instead of current buffer's parent directory
 							get_cwd = function(_)
 								return vim.fn.getcwd()
 							end,
@@ -166,13 +169,13 @@ return {
 						score_offset = 10,
 					},
 					snippets = {
-						score_offset = 8,
+						score_offset = 5,
 					},
 					dictionary = {
 						name = "blink-cmp-words",
 						module = "blink-cmp-words.dictionary",
 						enabled = function()
-							local lang = vim.opt.spelllang:get()
+							local lang = vim.opt.spelllang:get() --[[@as table]]
 							return vim.tbl_contains(lang, "en")
 						end,
 						min_keyword_length = 3,
@@ -261,24 +264,24 @@ return {
 			})
 
 			vim.keymap.set({ "i", "s" }, "<M-j>", function()
-				if require("luasnip").expand_or_locally_jumpable() then
-					require("luasnip").expand_or_jump()
+				if ls.expand_or_locally_jumpable() then
+					ls.expand_or_jump()
 				end
 			end)
 			vim.keymap.set({ "i", "s" }, "<M-k>", function()
-				if require("luasnip").locally_jumpable(-1) then
-					require("luasnip").jump(-1)
+				if ls.locally_jumpable(-1) then
+					ls.jump(-1)
 				end
 			end)
 
 			vim.keymap.set({ "i", "s" }, "<M-n>", function()
-				if require("luasnip").choice_active() then
-					require("luasnip").change_choice(1)
+				if ls.choice_active() then
+					ls.change_choice(1)
 				end
 			end)
 			vim.keymap.set({ "i", "s" }, "<M-N>", function()
-				if require("luasnip").choice_active() then
-					require("luasnip").change_choice(-1)
+				if ls.choice_active() then
+					ls.change_choice(-1)
 				end
 			end)
 
@@ -286,6 +289,15 @@ return {
 				require("luasnip.loaders.from_lua").load({ paths = "~/.config/nvim/lua/snippets" })
 			end, { desc = "Reload LuaSnip snippets" })
 			vim.keymap.set("n", "<localleader>snp", "<Cmd>LuasnipReload<CR>", { desc = "Reload Snippets" })
+
+			-- don't show completion menu when accepting snippets
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "LuasnipPreExpand",
+				callback = function()
+					-- run after blink has handled the keystroke that triggered the snippet
+					vim.schedule(require("blink.cmp.completion.trigger").hide)
+				end,
+			})
 		end,
 	},
 }

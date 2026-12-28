@@ -76,6 +76,7 @@ return {
 				cpp = { "clang_format" },
 				c = { "clang_format" },
 				rust = { "rustfmt" },
+				ocaml = { "ocamlformat" },
 				sh = { "shfmt" },
 				zsh = { "shfmt" },
 				bash = { "shfmt" },

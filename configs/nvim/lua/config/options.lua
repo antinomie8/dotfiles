@@ -97,11 +97,9 @@ opt.guicursor:append("t:ver25")
 -- diffs
 opt.diffopt:append("iwhiteall")
 
--- mouse
-opt.mouse          = "nvi"
-
 -- miscellaneous
 opt.backspace      = "indent,eol,start"
 opt.wildmode       = "longest:full,full"
 opt.shortmess      = "tToOcCFI"
+opt.mouse          = "nv" -- disable mouse in insert mode
 opt.belloff        = "all"

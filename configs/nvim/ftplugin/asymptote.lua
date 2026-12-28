@@ -101,7 +101,7 @@ vim.api.nvim_buf_create_user_command(0, "LiveRender", function(args)
 				callback = function(event)
 					asy({ bufnr = event.buf, notify = false })
 				end,
-				buffer = 0,
+				buf = 0,
 			})
 		vim.b.asy_live_rendering = true
 		asy()

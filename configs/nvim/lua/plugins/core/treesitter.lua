@@ -13,18 +13,18 @@ return {
 					local buf = event.buf
 					local lang = vim.treesitter.language.get_lang(event.match)
 					local disabled = { "checkhealth", "tex", "plaintex", "notify" }
-					local no_indentexpr = { "typst" }
+					local no_indentexpr = { "typst", "ocaml" }
 					if not vim.tbl_contains(disabled, vim.bo[buf].filetype) then
 						if pcall(vim.treesitter.start) and lang then
 							if
-								vim.wo[0][0].foldexpr ~= "v:lua.vim.lsp.foldexpr()" and
+								vim.wo[0][0].foldexpr ~= vim.lsp.foldexpr and
 								vim.treesitter.query.get(lang, "folds")
 							then
 								vim.wo[0][0].foldmethod = "expr"
-								vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+								vim.wo[0][0].foldexpr = vim.treesitter.foldexpr
 							end
 							if vim.treesitter.query.get(lang, "indents") and not vim.tbl_contains(no_indentexpr, vim.bo[buf].filetype) then
-								vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+								vim.bo[buf].indentexpr = require("nvim-treesitter").indentexpr
 							end
 							return
 						end
